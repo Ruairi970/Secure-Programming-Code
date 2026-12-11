@@ -1,0 +1,14 @@
+@page
+@model SignInModel
+@{
+    ViewData["Title"] = "Sign in";
+}
+<h1>Sign in</h1>
+<form method="post" class="fields">
+    <div asp-validation-summary="All" class="error" role="alert"></div>
+    <label asp-for="Input.Username"></label>
+    <input asp-for="Input.Username" autocomplete="username" required maxlength="40" />
+    <label asp-for="Input.Password"></label>
+    <input asp-for="Input.Password" autocomplete="current-password" required maxlength="128" />
+    <button>Sign in</button>
+</form>

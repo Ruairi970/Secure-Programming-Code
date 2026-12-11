@@ -1,0 +1,16 @@
+@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+<h1>Register as a borrower</h1>
+<p>Use fictional details for this college demo.</p>
+<form method="post" class="fields">
+    <div asp-validation-summary="All" class="error" role="alert"></div>
+    <label asp-for="Input.Username"></label>
+    <input asp-for="Input.Username" autocomplete="username" required maxlength="40" />
+    <label asp-for="Input.Password"></label>
+    <input asp-for="Input.Password" autocomplete="new-password" required minlength="12" maxlength="128" aria-describedby="password-rules" />
+    <small id="password-rules">Use at least 12 characters, with upper and lower case letters, a number and a symbol.</small>
+    <button>Create account</button>
+</form>
