@@ -96,6 +96,7 @@ app.MapRazorPages();
 
 using (IServiceScope scope = app.Services.CreateScope())
 {
-    await AccountSetup.Initialise(scope.ServiceProvider, builder.Configuration);
+    bool bLocalSetup = app.Environment.IsDevelopment() && builder.Configuration.GetValue<bool>("Loans:LocalSetup");
+    await AccountSetup.Initialise(scope.ServiceProvider, builder.Configuration, bLocalSetup);
 }
 await app.RunAsync();

@@ -4,24 +4,15 @@ Visitors can browse equipment and register. Borrowers can request equipment and 
 
 ## Run locally
 
-Install the .NET 8 SDK and trust the ASP.NET Core development certificate:
+With the .NET 8 SDK installed, open a terminal in the repository folder and run:
 
 ```sh
-dotnet dev-certs https --trust
+dotnet run
 ```
 
-From the repository folder, create the first staff account with a password of at least 12 characters, including upper and lower case letters, a digit, and a symbol. In Bash:
+On the first run, choose a password when prompted for the `demo-staff` account. Open [https://localhost:7443](https://localhost:7443) and sign in as `demo-staff`, or use **Register** to create a fictional borrower. Later runs use the existing accounts and loan records in `data/`.
 
-```sh
-export Loans__StaffUser=demo-staff
-read -rsp 'New staff password: ' Loans__StaffPassword; printf '\n'
-export Loans__StaffPassword
-dotnet run --urls https://localhost:7443
-```
-
-In PowerShell 7, use `$env:Loans__StaffUser = 'demo-staff'` and `$env:Loans__StaffPassword = Read-Host 'New staff password' -MaskInput`, then run the same `dotnet run` command.
-
-Open **https://localhost:7443**. Register two fictional borrowers using the registration page. Sign in as staff in a separate browser profile. Remove the staff setup variables after the first successful start. The account, database and cookie protection keys persist in the private `data/` directory. The earlier console project uses a separate database and is available in Git history.
+If the local HTTPS certificate is missing or untrusted, run `dotnet dev-certs https --trust` once and follow your system's prompts. Cloud staff setup is covered in the [hosting guide](docs/hosting.md).
 
 ## Checks and coursework
 
