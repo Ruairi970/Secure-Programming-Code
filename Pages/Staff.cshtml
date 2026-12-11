@@ -1,0 +1,51 @@
+@page
+@model StaffModel
+@{
+    ViewData["Title"] = "Staff loans";
+}
+<h1>Staff loans</h1>
+@if (Model.Message != null)
+{
+    <p class="message" role="status">@Model.Message</p>
+}
+<section>
+    <h2>Pending requests</h2>
+    @if (Model.Pending.Count == 0)
+    {
+        <p>No pending requests.</p>
+    }
+    @foreach (LoanRequest request in Model.Pending)
+    {
+        <article>
+            <h3>@request.Equipment.Name</h3>
+            <p>@request.BorrowerName · Request @request.Id</p>
+            @if (request.Note.Length > 0)
+            {
+                <p class="note">@request.Note</p>
+            }
+            <form method="post">
+                <input type="hidden" name="id" value="@request.Id" />
+                <button asp-page-handler="Approve">Approve</button>
+                <button asp-page-handler="Decline" class="quiet">Decline</button>
+            </form>
+        </article>
+    }
+</section>
+<section>
+    <h2>Active loans</h2>
+    @if (Model.Active.Count == 0)
+    {
+        <p>No active loans.</p>
+    }
+    @foreach (Loan loan in Model.Active)
+    {
+        <article>
+            <h3>@loan.Equipment.Name</h3>
+            <p>@loan.Request.BorrowerName</p>
+            <form method="post" asp-page-handler="Return">
+                <input type="hidden" name="id" value="@loan.Id" />
+                <button>Record return</button>
+            </form>
+        </article>
+    }
+</section>

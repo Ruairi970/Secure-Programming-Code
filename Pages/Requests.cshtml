@@ -1,0 +1,62 @@
+@page
+@model RequestsModel
+@{
+    ViewData["Title"] = "My requests";
+}
+<h1>My requests</h1>
+@if (Model.Selected is LoanRequest selected)
+{
+    <section>
+        <h2>Request @selected.Id</h2>
+        <p>@selected.Equipment.Name · @selected.BorrowerName</p>
+        <p>@(selected.Loan?.ReturnedAt != null ? "Returned" : selected.Status)</p>
+        @if (selected.Note.Length > 0)
+        {
+            <p class="note">@selected.Note</p>
+        }
+        <a asp-page="/Requests">Back to my requests</a>
+    </section>
+}
+else
+{
+    <section>
+        <h2>Request equipment</h2>
+        @if (Model.Equipment.Count == 0)
+        {
+            <p>All equipment is currently on loan.</p>
+        }
+        else
+        {
+            <form method="post" class="fields">
+                <div asp-validation-summary="All" class="error" role="alert"></div>
+                <label asp-for="Input.EquipmentId">Equipment</label>
+                <select asp-for="Input.EquipmentId" required>
+                    <option value="">Choose equipment</option>
+                    @foreach (Equipment item in Model.Equipment)
+                    {
+                        <option value="@item.Id">@item.Name</option>
+                    }
+                </select>
+                <label asp-for="Input.BorrowerName">Borrower name</label>
+                <input asp-for="Input.BorrowerName" required maxlength="80" />
+                <label asp-for="Input.Note">Note (optional)</label>
+                <textarea asp-for="Input.Note" maxlength="240"></textarea>
+                <button>Send request</button>
+            </form>
+        }
+    </section>
+    <section>
+        <h2>Request history</h2>
+        @if (Model.Requests.Count == 0)
+        {
+            <p>You have no requests yet.</p>
+        }
+        @foreach (LoanRequest request in Model.Requests)
+        {
+            <article>
+                <a asp-page="/Requests" asp-route-id="@request.Id">@request.Equipment.Name · Request @request.Id</a>
+                <p>@(request.Loan?.ReturnedAt != null ? "Returned" : request.Status)</p>
+            </article>
+        }
+    </section>
+}

@@ -1,0 +1,28 @@
+@page
+@inject LoanStore Store
+@{
+    ViewData["Title"] = "Available equipment";
+    List<Equipment> equipment = await Store.Available();
+}
+<h1>Available equipment</h1>
+@if (equipment.Count == 0)
+{
+    <p>All equipment is currently on loan.</p>
+}
+else
+{
+    <ul class="equipment">
+    @foreach (Equipment item in equipment)
+    {
+        <li>@item.Name</li>
+    }
+    </ul>
+}
+@if (User.IsInRole("Borrower"))
+{
+    <a class="button" asp-page="/Requests">Request equipment</a>
+}
+else if (User.Identity?.IsAuthenticated != true)
+{
+    <p><a asp-page="/SignIn">Sign in</a> to request equipment.</p>
+}
