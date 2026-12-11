@@ -1,8 +1,9 @@
+using System.Text;
 using Microsoft.AspNetCore.Identity;
 
 internal static class AccountSetup
 {
-    internal static async Task Initialise(IServiceProvider services, IConfiguration config)
+    internal static async Task Initialise(IServiceProvider services, IConfiguration config, bool bLocalSetup)
     {
         LoanDatabase database = services.GetRequiredService<LoanDatabase>();
         await database.Database.EnsureCreatedAsync();
@@ -16,13 +17,23 @@ internal static class AccountSetup
 
         string? strUser = config["Loans:StaffUser"];
         string? strPassword = config["Loans:StaffPassword"];
+        UserManager<IdentityUser> users = services.GetRequiredService<UserManager<IdentityUser>>();
         if (strUser == null && strPassword == null)
-            return;
+        {
+            if (!bLocalSetup || Console.IsInputRedirected || (await users.GetUsersInRoleAsync("Staff")).Count > 0)
+                return;
+
+            strUser = "demo-staff";
+            if (await users.FindByNameAsync(strUser) != null)
+                throw new InvalidOperationException("Choose a different staff username using the hosting setup instructions.");
+
+            Console.WriteLine("Create the demo-staff account. Use at least 12 characters with upper and lower case letters, a number and a symbol.");
+            strPassword = ReadPassword();
+        }
 
         if (string.IsNullOrWhiteSpace(strUser) || string.IsNullOrEmpty(strPassword))
             throw new InvalidOperationException("Supply both staff setup settings.");
 
-        UserManager<IdentityUser> users = services.GetRequiredService<UserManager<IdentityUser>>();
         IdentityUser? existing = await users.FindByNameAsync(strUser);
         if (existing != null)
         {
@@ -36,6 +47,26 @@ internal static class AccountSetup
         Check(await users.CreateAsync(user, strPassword));
         Check(await users.AddToRoleAsync(user, "Staff"));
         await transaction.CommitAsync();
+    }
+
+    private static string ReadPassword()
+    {
+        Console.Write("New staff password: ");
+        StringBuilder password = new();
+        while (true)
+        {
+            ConsoleKeyInfo key = Console.ReadKey(intercept: true);
+            if (key.Key == ConsoleKey.Enter)
+            {
+                Console.WriteLine();
+                return password.ToString();
+            }
+
+            if (key.Key == ConsoleKey.Backspace && password.Length > 0)
+                password.Length--;
+            else if (!char.IsControl(key.KeyChar) && password.Length < 128)
+                password.Append(key.KeyChar);
+        }
     }
 
     private static void Check(IdentityResult result)

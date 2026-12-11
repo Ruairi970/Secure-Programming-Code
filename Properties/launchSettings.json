@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "Local HTTPS": {
+      "commandName": "Project",
+      "applicationUrl": "https://localhost:7443",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Loans__LocalSetup": "true",
+        "Logging__LogLevel__Microsoft.EntityFrameworkCore": "Warning"
+      }
+    }
+  }
+}
