@@ -51,7 +51,7 @@ internal static class AccountSetup
 
     private static string ReadPassword()
     {
-        Console.Write("New staff password: ");
+        Console.Write("New staff password (shown as *): ");
         StringBuilder password = new();
         while (true)
         {
@@ -63,9 +63,15 @@ internal static class AccountSetup
             }
 
             if (key.Key == ConsoleKey.Backspace && password.Length > 0)
+            {
                 password.Length--;
+                Console.Write("\b \b");
+            }
             else if (!char.IsControl(key.KeyChar) && password.Length < 128)
+            {
                 password.Append(key.KeyChar);
+                Console.Write('*');
+            }
         }
     }
 
