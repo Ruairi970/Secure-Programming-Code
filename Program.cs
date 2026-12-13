@@ -21,9 +21,9 @@ builder.Services.AddDataProtection()
 
 builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
 {
-    options.Password.RequiredLength = 12;
-    options.Lockout.MaxFailedAccessAttempts = 5;
-    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+    options.Password.RequiredLength = 12;//this sets the password length to 12 characters
+    options.Lockout.MaxFailedAccessAttempts = 5;//This limits users to 5 consecutive failed attempts to login
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);//this makes users wait 5 minutes after the lockout
 }).AddEntityFrameworkStores<LoanDatabase>();
 
 builder.Services.ConfigureApplicationCookie(options =>
@@ -35,8 +35,8 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.HttpOnly = true;
     options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
     options.Cookie.SameSite = SameSiteMode.Lax;
-    options.ExpireTimeSpan = TimeSpan.FromMinutes(20);
-    options.SlidingExpiration = false;
+    options.ExpireTimeSpan = TimeSpan.FromMinutes(20);//this makes sure that every cookie only lasts 20 minutes
+    options.SlidingExpiration = false;//this makes sure that the 20 minute period does not renew if you are still signed in
 });
 builder.Services.AddAntiforgery(options => options.Cookie.SecurePolicy = CookieSecurePolicy.Always);
 builder.Services.AddRazorPages();
