@@ -18,7 +18,6 @@ public sealed class LoanDatabase(DbContextOptions<LoanDatabase> options) : Ident
         model.Entity<Loan>().HasIndex(loan => loan.EquipmentId)
             .IsUnique().HasFilter("\"ReturnedAt\" IS NULL");
         model.Entity<Loan>().HasIndex(loan => loan.RequestId).IsUnique();
-        // Keep the legacy column in both fresh and existing SQLite databases.
         model.Entity<LoanRequest>().Property<string>("BorrowerName").IsRequired();
         model.Entity<LoanRequest>().HasOne(request => request.Borrower)
             .WithMany().HasForeignKey(request => request.BorrowerId);
