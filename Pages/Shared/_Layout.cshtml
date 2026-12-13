@@ -4,12 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@ViewData["Title"] | SERC Equipment Loans</title>
-    <link rel="stylesheet" href="~/site.css" asp-append-version="true" />
 </head>
 <body>
     <header>
         <nav aria-label="Main navigation">
-            <a class="brand" asp-page="/Index">SERC Equipment Loans</a>
+            <a asp-page="/Index">SERC Equipment Loans</a>
             @if (User.IsInRole("Borrower"))
             {
                 <a asp-page="/Requests">My requests</a>
@@ -20,7 +19,7 @@
             }
             @if (User.Identity?.IsAuthenticated == true)
             {
-                <form method="post" asp-page="/SignOut"><button class="quiet">Sign out</button></form>
+                <form method="post" asp-page="/SignOut"><button>Sign out</button></form>
             }
             else
             {

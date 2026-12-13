@@ -14,14 +14,14 @@ A public equipment list helps borrowers see what they can request. Staff need a 
 Visitor / borrower / staff browser
           | HTTPS
           v
-Render edge -> ASP.NET Core Razor Pages
+Azure HTTPS edge -> ASP.NET Core Razor Pages
                   | Identity: sign-in, roles, cookies
                   | LoanStore: requests and returns
                   v
                SQLite on a persistent disk
 ```
 
-C# and SQLite build on the original console project. Razor Pages keeps forms beside their handlers and encodes text on output (Microsoft, 2026c). Identity supplies password hashing and accounts (Microsoft, 2026b). EF Core binds values in the interpolated SQL API (Microsoft, 2022). SQLite's index applies only to rows without a return timestamp (SQLite, n.d.). Render supports an HTTPS Docker service with persistent storage (Render, n.d.a; Render, n.d.b; Render, n.d.c).
+C# and SQLite build on the original console project. Razor Pages keeps forms beside their handlers and encodes text on output (Microsoft, 2026c). Identity supplies password hashing and accounts (Microsoft, 2026b). EF Core binds values in the interpolated SQL API (Microsoft, 2022). SQLite's index applies only to rows without a return timestamp (SQLite, n.d.). Azure App Service can run the published .NET app directly and provides persistent app storage (Microsoft, 2025; Microsoft, 2026e).
 
 ## Risks and verified controls
 
@@ -36,7 +36,7 @@ The risks below were considered during design. Results are from automated checks
 | A forged form could change records in a signed-in browser. | Session management and access control | Razor Pages antiforgery and POST forms (Microsoft, 2026a). | Passed. A signed-in request missing its token returned 400 and wrote nothing. |
 | Weak password handling could increase unauthorised access. | Authentication and password management, data protection | Identity hashing, password rules, generic login failures, a five-attempt lockout and an IP rate limit on account pages. | Passed. Five failures caused a temporary lockout. Setup credentials are supplied externally. |
 | Invalid input or concurrent approvals could create bad records. | Input validation and database security | Request handler validation, `LoanStore.Approve` transaction, and `LoanDatabase.OnModelCreating` index. | Passed. Invalid name and ID wrote nothing. Duplicate approval left the request pending. Concurrent approvals left one loan and one pending request. Recording a return allowed another approval. |
-| Errors could expose internal details or records could disappear on restart. | Error handling and logging, data protection | Production exception page and a private data directory. | Accounts and loans survived a local process restart. Verify the Render disk after provisioning as described in the hosting guide. |
+| Errors could expose internal details or records could disappear on restart. | Error handling and logging, data protection | Production exception page and a private data directory. | Accounts and loans survived a local process restart. Verify App Service storage after provisioning as described in the hosting guide. |
 
 HTTPS protects cookies in transit. Secure limits transport to HTTPS, HttpOnly limits script access, and SameSite limits when browsers attach the cookie to cross-site requests (Microsoft, 2026d). Sign-out clears the current browser's cookie. An already copied valid cookie can remain usable until expiry unless the server invalidates it. The short lifetime limits that window.
 

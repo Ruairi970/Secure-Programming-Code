@@ -6,7 +6,7 @@
 <h1>Staff loans</h1>
 @if (Model.Message != null)
 {
-    <p class="message" role="status">@Model.Message</p>
+    <p role="status">@Model.Message</p>
 }
 <section>
     <h2>Pending requests</h2>
@@ -21,12 +21,12 @@
             <p>@request.BorrowerName · Request @request.Id</p>
             @if (request.Note.Length > 0)
             {
-                <p class="note">@request.Note</p>
+                <p>@request.Note</p>
             }
             <form method="post">
                 <input type="hidden" name="id" value="@request.Id" />
                 <button asp-page-handler="Approve">Approve</button>
-                <button asp-page-handler="Decline" class="quiet">Decline</button>
+                <button asp-page-handler="Decline">Decline</button>
             </form>
         </article>
     }

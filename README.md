@@ -14,12 +14,17 @@ On the first run, type a password in the terminal for the `demo-staff` account a
 
 If the local HTTPS certificate is missing or untrusted, run `dotnet dev-certs https --trust` once and follow your system's prompts. Cloud staff setup is covered in the [hosting guide](docs/hosting.md).
 
+## What to read for the demo
+
+- `Pages/` contains HTML templates with small C# expressions. Files ending in `.cshtml.cs` handle the forms in C#.
+- `LoanStore.cs` contains the database operations. The few SQL statements are inside C# and demonstrate parameter binding.
+- `Program.cs` configures sign-in, cookies, and HTTPS. `LoanDatabase.cs` defines the one-active-loan rule.
+
 ## Checks and coursework
 
-- Run `bash checks/run-local.sh` with .NET 8, Python 3, OpenSSL, and curl. It uses HTTPS and a fresh, disposable database.
 - [Requirements, design, and verification](docs/design.md)
 - [15-minute slide outline and speaker notes](docs/presentation.md)
-- [Cloud deployment on Render](docs/hosting.md)
+- [Cloud deployment on Azure App Service](docs/hosting.md)
 - [Harvard references](docs/references.md)
 
 For Moodle, use an archive of the committed source and your presentation prepared from the slide outline. Include the design and references. Keep credentials, keys and populated databases out of the submission.
