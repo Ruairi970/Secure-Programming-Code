@@ -12,7 +12,7 @@
         <p>@(selected.Loan?.ReturnedAt != null ? "Returned" : selected.Status)</p>
         @if (selected.Note.Length > 0)
         {
-            <p class="note">@selected.Note</p>
+            <p>@selected.Note</p>
         }
         <a asp-page="/Requests">Back to my requests</a>
     </section>
@@ -27,8 +27,11 @@ else
         }
         else
         {
-            <form method="post" class="fields">
-                <div asp-validation-summary="All" class="error" role="alert"></div>
+            <form method="post">
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div asp-validation-summary="All" role="alert"></div>
+                }
                 <label asp-for="Input.EquipmentId">Equipment</label>
                 <select asp-for="Input.EquipmentId" required>
                     <option value="">Choose equipment</option>

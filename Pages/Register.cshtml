@@ -5,8 +5,11 @@
 }
 <h1>Register as a borrower</h1>
 <p>Use fictional details for this college demo.</p>
-<form method="post" class="fields">
-    <div asp-validation-summary="All" class="error" role="alert"></div>
+<form method="post">
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All" role="alert"></div>
+    }
     <label asp-for="Input.Username"></label>
     <input asp-for="Input.Username" autocomplete="username" required maxlength="40" />
     <label asp-for="Input.Password"></label>

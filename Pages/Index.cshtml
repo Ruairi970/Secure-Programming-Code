@@ -11,7 +11,7 @@
 }
 else
 {
-    <ul class="equipment">
+    <ul>
     @foreach (Equipment item in equipment)
     {
         <li>@item.Name</li>
@@ -20,7 +20,7 @@ else
 }
 @if (User.IsInRole("Borrower"))
 {
-    <a class="button" asp-page="/Requests">Request equipment</a>
+    <a asp-page="/Requests">Request equipment</a>
 }
 else if (User.Identity?.IsAuthenticated != true)
 {

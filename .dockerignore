@@ -1,8 +1,0 @@
-.git
-bin
-obj
-data
-**/*.db*
-docs
-checks
-.env*

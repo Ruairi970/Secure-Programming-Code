@@ -10,7 +10,7 @@
 
 **Slide:** Browser → HTTPS → Razor Pages and Identity → SQLite. Show the design diagram.
 
-**Say:** C# builds on the original console app. Razor Pages keeps form and handler together. Identity supplies accounts and password hashing (Microsoft, 2026b). SQLite fits a single app instance. Render supports the HTTPS service and persistent disk in the deployment plan (Render, n.d.b; Render, n.d.c). Name the environment you are actually demonstrating.
+**Say:** C# builds on the original console app. Razor Pages keeps form and handler together. Identity supplies accounts and password hashing (Microsoft, 2026b). SQLite fits a single app instance. Azure App Service supports HTTPS and a built-in .NET runtime (Microsoft, 2025; Microsoft, 2026e). Name the environment you are actually demonstrating.
 
 ## 4–10 minutes · Follow one request from borrower to staff
 
