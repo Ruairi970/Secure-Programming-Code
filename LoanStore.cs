@@ -18,9 +18,7 @@ public sealed class LoanStore(LoanDatabase database)
 
     public Task<int> Submit(int iEquipmentId, string strBorrowerId, string strNote)
     {
-        // Keep the original BorrowerName column populated for existing databases.
-        // The staff pages read the account name through BorrowerId.
-        // EF sends interpolated values as SQL parameters.
+        //The staff pages read the account name through BorrowerId, this lets the staff accounts see what account is linked to a given request.
         return database.Database.ExecuteSqlInterpolatedAsync($"""
             INSERT INTO "Requests" ("EquipmentId", "BorrowerId", "BorrowerName", "Note", "Status")
             SELECT equipment."Id", borrower."Id", borrower."UserName", {strNote}, 'Pending'
