@@ -10,7 +10,9 @@ With the .NET 8 SDK installed, open a terminal in the repository folder and run:
 dotnet run
 ```
 
-On the first run, type a password in the terminal for the `demo-staff` account and press Enter. The prompt shows asterisks as you type. Open [https://localhost:7443](https://localhost:7443) and sign in as `demo-staff`, or use **Register** to create a fictional borrower. Later runs use the existing accounts and loan records in `data/`.
+The first run asks you to choose a password for the staff account. Enter it in the terminal and press Enter. The prompt shows asterisks as you type.
+
+Open [https://localhost:7443](https://localhost:7443) to browse equipment. For staff access, choose **Sign in** and enter `demo-staff` as the username and the password you just chose. For a borrower account, use **Register**. Later runs reuse accounts and records from `data/`.
 
 If the local HTTPS certificate is missing or untrusted, run `dotnet dev-certs https --trust` once and follow your system's prompts. Cloud staff setup is covered in the [hosting guide](docs/hosting.md).
 
