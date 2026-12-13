@@ -49,7 +49,6 @@ builder.Services.AddRateLimiter(options =>
 });
 builder.Services.AddScoped<LoanStore>();
 
-// Use either an explicitly trusted proxy IP or a private listener behind an HTTPS-only edge.
 string? strProxy = builder.Configuration["Loans:TrustedProxy"];
 bool bHttpsEdge = builder.Configuration.GetValue<bool>("Loans:HttpsEdge");
 if (strProxy != null)
