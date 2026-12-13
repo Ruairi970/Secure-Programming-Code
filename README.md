@@ -3,7 +3,6 @@
 A prototype for browsing equipment, requesting loans, and recording approvals and returns.
 
 ## Run locally
-Install the .NET 10 SDK and run these commands from the project folder.
 
 ```sh
 dotnet dev-certs https --trust
