@@ -37,13 +37,10 @@ public class RequestsModel(LoanStore store) : PageModel
 
     public async Task<IActionResult> OnPostAsync()
     {
-        if (string.IsNullOrWhiteSpace(Input.BorrowerName))
-            ModelState.AddModelError("Input.BorrowerName", "Enter a borrower name.");
-
         if (ModelState.IsValid)
         {
             int iChanged = await store.Submit(Input.EquipmentId, BorrowerId,
-                Input.BorrowerName.Trim(), Input.Note?.Trim() ?? "");
+                Input.Note?.Trim() ?? "");
             if (iChanged == 1)
             {
                 Message = "Request sent. You can track its status in Request history.";
@@ -66,9 +63,6 @@ public class RequestsModel(LoanStore store) : PageModel
     {
         [Range(1, int.MaxValue)]
         public int EquipmentId { get; set; }
-
-        [Required, StringLength(80)]
-        public string BorrowerName { get; set; } = "";
 
         [StringLength(240)]
         public string? Note { get; set; }
