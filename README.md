@@ -12,4 +12,6 @@ dotnet dev-certs https --trust
 dotnet run
 ```
 
+Loans__HttpsEdge=true dotnet run -- --urls http://127.0.0.1:7443
+
 On the first run, choose a password for `demo-staff` in the terminal. Open [https://localhost:7443](https://localhost:7443) and choose **Sign in** to use that account, or **Register** to create a borrower account. The app stores local data in `data/`.
