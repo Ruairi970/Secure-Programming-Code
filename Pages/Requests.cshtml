@@ -4,6 +4,10 @@
     ViewData["Title"] = "My requests";
 }
 <h1>My requests</h1>
+@if (Model.Message != null)
+{
+    <p role="status">@Model.Message</p>
+}
 @if (Model.Selected is LoanRequest selected)
 {
     <section>
@@ -21,6 +25,10 @@ else
 {
     <section>
         <h2>Request equipment</h2>
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div asp-validation-summary="All" role="alert"></div>
+        }
         @if (Model.Equipment.Count == 0)
         {
             <p>All equipment is currently on loan.</p>
@@ -28,10 +36,6 @@ else
         else
         {
             <form method="post">
-                @if (!ViewData.ModelState.IsValid)
-                {
-                    <div asp-validation-summary="All" role="alert"></div>
-                }
                 <label asp-for="Input.EquipmentId">Equipment</label>
                 <select asp-for="Input.EquipmentId" required>
                     <option value="">Choose equipment</option>

@@ -22,7 +22,12 @@ else
 {
     <a asp-page="/Requests">Request equipment</a>
 }
+else if (User.IsInRole("Staff"))
+{
+    <p>You're signed in as staff. To send a request, sign out and use a borrower account.</p>
+    <a asp-page="/Staff">Review equipment requests</a>
+}
 else if (User.Identity?.IsAuthenticated != true)
 {
-    <p><a asp-page="/SignIn">Sign in</a> to request equipment.</p>
+    <p><a asp-page="/Register">Create a borrower account</a> or <a asp-page="/SignIn">sign in</a> to request equipment.</p>
 }
