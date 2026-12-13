@@ -27,7 +27,9 @@ internal static class AccountSetup
             if (await users.FindByNameAsync(strUser) != null)
                 throw new InvalidOperationException("Choose a different staff username using the hosting setup instructions.");
 
-            Console.WriteLine("Create the demo-staff account. Use at least 12 characters with upper and lower case letters, a number and a symbol.");
+            Console.WriteLine($"First-time staff setup. Your website username is {strUser}.");
+            Console.WriteLine("Choose a password now, then use it on the website sign-in page.");
+            Console.WriteLine("Use at least 12 characters with upper and lower case letters, a number and a symbol.");
             strPassword = ReadPassword();
         }
 
