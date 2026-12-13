@@ -4,6 +4,7 @@
     ViewData["Title"] = "Staff loans";
 }
 <h1>Staff loans</h1>
+<p>To send a request, sign out and use a borrower account.</p>
 @if (Model.Message != null)
 {
     <p role="status">@Model.Message</p>
@@ -18,7 +19,7 @@
     {
         <article>
             <h3>@request.Equipment.Name</h3>
-            <p>@request.BorrowerName · Request @request.Id</p>
+            <p>@request.Borrower.UserName · Request @request.Id</p>
             @if (request.Note.Length > 0)
             {
                 <p>@request.Note</p>
@@ -41,7 +42,7 @@
     {
         <article>
             <h3>@loan.Equipment.Name</h3>
-            <p>@loan.Request.BorrowerName</p>
+            <p>@loan.Request.Borrower.UserName</p>
             <form method="post" asp-page-handler="Return">
                 <input type="hidden" name="id" value="@loan.Id" />
                 <button>Record return</button>

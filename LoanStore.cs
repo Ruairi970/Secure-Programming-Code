@@ -13,17 +13,20 @@ public sealed class LoanStore(LoanDatabase database)
     public IQueryable<LoanRequest> RequestsFor(string strBorrowerId)
     {
         return database.Requests.AsNoTracking().Include(request => request.Equipment)
-            .Include(request => request.Loan).Where(request => request.BorrowerId == strBorrowerId);
+            .Include(request => request.Borrower).Include(request => request.Loan).Where(request => request.BorrowerId == strBorrowerId);
     }
 
-    public Task<int> Submit(int iEquipmentId, string strBorrowerId, string strName, string strNote)
+    public Task<int> Submit(int iEquipmentId, string strBorrowerId, string strNote)
     {
-        // EF sends values in the interpolated statement as SQL parameters.
+        // Keep the original BorrowerName column populated for existing databases.
+        // The staff pages read the account name through BorrowerId.
+        // EF sends interpolated values as SQL parameters.
         return database.Database.ExecuteSqlInterpolatedAsync($"""
             INSERT INTO "Requests" ("EquipmentId", "BorrowerId", "BorrowerName", "Note", "Status")
-            SELECT "Id", {strBorrowerId}, {strName}, {strNote}, 'Pending'
-            FROM "Equipment"
-            WHERE "Id" = {iEquipmentId}
+            SELECT equipment."Id", borrower."Id", borrower."UserName", {strNote}, 'Pending'
+            FROM "Equipment" AS equipment
+            JOIN "AspNetUsers" AS borrower ON borrower."Id" = {strBorrowerId}
+            WHERE equipment."Id" = {iEquipmentId}
               AND NOT EXISTS (
                 SELECT 1 FROM "Loans" WHERE "EquipmentId" = {iEquipmentId} AND "ReturnedAt" IS NULL
               )
@@ -33,12 +36,12 @@ public sealed class LoanStore(LoanDatabase database)
     public Task<List<LoanRequest>> Pending()
     {
         return database.Requests.AsNoTracking().Include(request => request.Equipment)
-            .Where(request => request.Status == "Pending").OrderBy(request => request.Id).ToListAsync();
+            .Include(request => request.Borrower).Where(request => request.Status == "Pending").OrderBy(request => request.Id).ToListAsync();
     }
 
     public Task<List<Loan>> Active()
     {
-        return database.Loans.AsNoTracking().Include(loan => loan.Equipment).Include(loan => loan.Request)
+        return database.Loans.AsNoTracking().Include(loan => loan.Equipment).Include(loan => loan.Request).ThenInclude(request => request.Borrower)
             .Where(loan => loan.ReturnedAt == null).OrderBy(loan => loan.Id).ToListAsync();
     }
 

@@ -19,8 +19,8 @@
 | Time | What to do and expect | Code and explanation |
 | --- | --- | --- |
 | 4:00–5:30 | In the borrower profile, open `/Staff`. Expect **Access denied**. Return to **My requests**. | Open `Pages/Staff.cshtml.cs` at the Staff role attribute. Explain why reaching the URL cannot grant permission. |
-| 5:30–7:00 | Request **Digital camera**. Enter `Jamie O'Neill` and note `<b>Jamie</b>`. Choose **Send request**. Switch to the staff profile and refresh **Staff**. | Open `LoanStore.cs` at `Submit`. Show why the interpolated SQL API sends the name, note, and ID as parameters. Point out the preserved apostrophe. |
-| 7:00–8:30 | On the pending request, point to the literal `<b>Jamie</b>` text. | Open `Pages/Staff.cshtml` at `@request.Note`. Explain how encoding keeps stored text from becoming markup. |
+| 5:30–7:00 | Request **Digital camera**. Enter the note `Jamie's <b>camera</b>`. Choose **Send request**. Switch to the staff profile and refresh **Staff**. | Open `LoanStore.cs` at `Submit`. Show why the interpolated SQL API sends the note and IDs as parameters. Point out the preserved apostrophe. |
+| 7:00–8:30 | On the pending request, point to the literal `<b>camera</b>` text. | Open `Pages/Staff.cshtml` at `@request.Note`. Explain how encoding keeps stored text from becoming markup. |
 | 8:30–10:00 | Use developer tools in the staff browser to show the Secure, HttpOnly and SameSite cookie attributes. Hide the Value column or use a cropped screenshot. | Open `Program.cs` at `ConfigureApplicationCookie`. Explain the flags, the 20-minute lifetime and the limits of sign-out. Finish the main walkthrough here. |
 
 ## 10–12 minutes · Database and supporting checks

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
@@ -17,7 +18,9 @@ public sealed class LoanDatabase(DbContextOptions<LoanDatabase> options) : Ident
         model.Entity<Loan>().HasIndex(loan => loan.EquipmentId)
             .IsUnique().HasFilter("\"ReturnedAt\" IS NULL");
         model.Entity<Loan>().HasIndex(loan => loan.RequestId).IsUnique();
-        model.Entity<LoanRequest>().HasOne<Microsoft.AspNetCore.Identity.IdentityUser>()
+        // Keep the legacy column in both fresh and existing SQLite databases.
+        model.Entity<LoanRequest>().Property<string>("BorrowerName").IsRequired();
+        model.Entity<LoanRequest>().HasOne(request => request.Borrower)
             .WithMany().HasForeignKey(request => request.BorrowerId);
     }
 }
@@ -34,7 +37,7 @@ public sealed class LoanRequest
     public int EquipmentId { get; set; }
     public Equipment Equipment { get; set; } = null!;
     public string BorrowerId { get; set; } = "";
-    public string BorrowerName { get; set; } = "";
+    public IdentityUser Borrower { get; set; } = null!;
     public string Note { get; set; } = "";
     public string Status { get; set; } = "Pending";
     public Loan? Loan { get; set; }

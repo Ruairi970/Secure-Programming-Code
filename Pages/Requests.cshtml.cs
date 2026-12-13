@@ -14,6 +14,9 @@ public class RequestsModel(LoanStore store) : PageModel
     [BindProperty]
     public RequestInput Input { get; set; } = new();
 
+    [TempData]
+    public string? Message { get; set; }
+
     public List<Equipment> Equipment { get; private set; } = [];
     public List<LoanRequest> Requests { get; private set; } = [];
     public LoanRequest? Selected { get; private set; }
@@ -34,15 +37,15 @@ public class RequestsModel(LoanStore store) : PageModel
 
     public async Task<IActionResult> OnPostAsync()
     {
-        if (string.IsNullOrWhiteSpace(Input.BorrowerName))
-            ModelState.AddModelError("Input.BorrowerName", "Enter a borrower name.");
-
         if (ModelState.IsValid)
         {
             int iChanged = await store.Submit(Input.EquipmentId, BorrowerId,
-                Input.BorrowerName.Trim(), Input.Note?.Trim() ?? "");
+                Input.Note?.Trim() ?? "");
             if (iChanged == 1)
+            {
+                Message = "Request sent. You can track its status in Request history.";
                 return RedirectToPage();
+            }
             ModelState.AddModelError("Input.EquipmentId", "Choose an available equipment item.");
         }
 
@@ -60,9 +63,6 @@ public class RequestsModel(LoanStore store) : PageModel
     {
         [Range(1, int.MaxValue)]
         public int EquipmentId { get; set; }
-
-        [Required, StringLength(80)]
-        public string BorrowerName { get; set; } = "";
 
         [StringLength(240)]
         public string? Note { get; set; }
